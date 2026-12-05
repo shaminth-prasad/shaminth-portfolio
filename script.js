@@ -68,3 +68,38 @@ function updateAge() {
 
 updateAge();
 setInterval(updateAge, 1000);
+
+// BACKGROUND MUSIC ON SCROLL
+
+const music = document.getElementById("backgroundMusic");
+const musicPrompt = document.getElementById("musicPrompt");
+
+let musicStarted = false;
+
+async function startBackgroundMusic() {
+    if (musicStarted) return;
+
+    try {
+        await music.play();
+
+        musicStarted = true;
+        musicPrompt.style.display = "none";
+
+        window.removeEventListener("scroll", handleScroll);
+    } catch (error) {
+        musicPrompt.style.display = "block";
+    }
+}
+
+function handleScroll() {
+    if (window.scrollY > 10) {
+        startBackgroundMusic();
+    }
+}
+
+window.addEventListener("scroll", handleScroll, {
+    passive: true
+});
+
+musicPrompt.addEventListener("click", startBackgroundMusic);
+
