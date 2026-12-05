@@ -132,7 +132,8 @@
         <p>Use the enquiry form to get in touch about creative services, research collaboration or other opportunities.</p>
         <div class="contact-detail"><span>✉</span><a href="mailto:shaminthprasad@gmail.com">shaminthprasad@gmail.com</a></div>
       </div>
-      <form class="glass enquiry-form" id="enquiryForm">
+      <form class="glass enquiry-form" id="enquiryForm" action="https://formspree.io/f/xqpbzrjy"
+      method="POST">
         <label for="visitorName">Your name</label>
         <input id="visitorName" name="name" type="text" placeholder="Enter your name" required>
         <label for="visitorEmail">Email address</label>
@@ -142,14 +143,14 @@
           <option value="" disabled selected>Select a service</option>
           <option>Video editing</option>
           <option>Research collaboration</option>
-          <option>Service option 3 — rename this</option>
-          <option>Service option 4 — rename this</option>
+          <option>Travel with me</option>
+          <option>Send anonymous massage to me</option>
           <option>Other enquiry</option>
         </select>
         <label for="message">Tell me a little about it</label>
         <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
         <button class="button primary submit-button" type="submit">Prepare enquiry <span>↗</span></button>
-        <p class="form-note">This form opens your email application with the enquiry details. No information is stored on this website.</p>
+        <p class="form-note">Give me whatever kind of message; I would love to hear that👻.</p>
         <p class="form-status" id="formStatus" aria-live="polite"></p>
       </form>
     </section>
