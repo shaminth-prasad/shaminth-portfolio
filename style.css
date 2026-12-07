@@ -62,7 +62,7 @@ h1 span,h2 span{background:linear-gradient(110deg,var(--c1),var(--c3));-webkit-b
 .photo-placeholder{display:none;flex:1;place-items:center;align-content:center;border-radius:18px;background:linear-gradient(135deg,rgba(255,210,74,.18),rgba(106,141,255,.22));font:800 4rem Manrope,sans-serif}
 .profile-caption{display:flex;justify-content:space-between;align-items:center;padding:14px 8px 4px}.profile-caption small{display:block}
 .profile-mark{color:var(--c3);font-size:1.4rem}
-.floating-note{position:absolute;left:-6%;bottom:8%;display:flex;gap:6px;align-items:center;padding:12px 2px;border-radius:18px;animation:float 5s ease-in-out infinite}
+.floating-note{position:absolute;left:-6%;bottom:16%;display:flex;gap:6px;align-items:center;padding:12px 2px;border-radius:18px;animation:float 5s ease-in-out infinite}
 .floating-note span{font-size:1.5rem;color:var(--c1)}.floating-note small{display:block}
 @keyframes float{50%{translate:0 -12px}}
 
