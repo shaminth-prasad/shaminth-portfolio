@@ -1,5 +1,5 @@
 /* Portfolio — 3D scene + interactions */
-const BIRTH = new Date('2002-10-15T18:05:10'); // ← EDIT: your real birth date & time (drives the Life Counter)
+const BIRTH = new Date('2000-01-01T00:00:00'); // ← EDIT: your real birth date & time (drives the Life Counter)
 
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -20,14 +20,18 @@ const BIRTH = new Date('2002-10-15T18:05:10'); // ← EDIT: your real birth date
   };
   tick(); setInterval(tick, 1e3);
 
-  /* scroll progress + active nav link */
+  /* scroll progress + active nav link — measured against the canvas' fixed (large-viewport) height,
+     so the phone address bar showing/hiding can't make it jump */
   const bar = $('.progress'), links = $$('#nav a'), secs = links.map(a => $(a.getAttribute('href')));
+  const bg = $('#bg3d'), vh = () => bg.clientHeight || innerHeight;
   const onScroll = () => {
-    const m = document.documentElement.scrollHeight - innerHeight; sp = m > 0 ? scrollY / m : 0;
+    const m = document.documentElement.scrollHeight - vh(); sp = m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; // clamped: iOS rubber-band gives negative scrollY
     bar.style.transform = `scaleX(${sp})`;
-    secs.forEach((s, i) => { const r = s.getBoundingClientRect(); links[i].classList.toggle('on', r.top < innerHeight * .4 && r.bottom > innerHeight * .4); });
+    secs.forEach((s, i) => { const r = s.getBoundingClientRect(); links[i].classList.toggle('on', r.top < vh() * .4 && r.bottom > vh() * .4); });
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  let tk = 0; // at most one update per frame
+  const queue = () => { if (!tk) { tk = 1; requestAnimationFrame(() => { tk = 0; onScroll(); }); } };
+  ['scroll', 'resize', 'load'].forEach(ev => addEventListener(ev, queue, { passive: true })); onScroll();
 
   /* reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
@@ -65,27 +69,32 @@ const BIRTH = new Date('2002-10-15T18:05:10'); // ← EDIT: your real birth date
   /* ---------- 3D scene: DNA helix + particles + floating wireframes ---------- */
   if (!window.THREE) return;
   try {
-    const T = THREE, cv = $('#bg3d'), rd = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
-    rd.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const T = THREE, cv = $('#bg3d'), touch = matchMedia('(pointer:coarse)').matches || innerWidth < 860;
+    const rd = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: !touch });
+    let pr = Math.min(devicePixelRatio, touch ? 1.5 : 2); rd.setPixelRatio(pr);
     const sc = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .1, 100); cam.position.z = 11;
     sc.add(new T.AmbientLight(0x8890ff, .7));
     const L1 = new T.PointLight(0x9db4ff, 2.4, 45), L2 = new T.PointLight(0xff6b7d, 2, 45);
     L1.position.set(4, 3, 6); L2.position.set(-6, -4, 6); sc.add(L1, L2);
 
-    // double helix: gold + blue backbone beads, coral base-pair rungs
-    const hx = new T.Group(), N = 64, R = 1.5, ball = new T.SphereGeometry(.19, 20, 20), rod = new T.CylinderGeometry(.035, .035, 1, 8);
+    // double helix, instanced (3 draw calls instead of ~160): gold + blue backbone beads, coral base-pair rungs
+    const hx = new T.Group(), N = 64, R = 1.5, seg = touch ? 12 : 20;
+    const ball = new T.SphereGeometry(.19, seg, seg), rod = new T.CylinderGeometry(.035, .035, 1, 8);
     const mk = (c, o = 1) => new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .35, roughness: .25, metalness: .4, transparent: o < 1, opacity: o });
-    const mA = mk(0xffd24a), mB = mk(0x6a8dff), mR = mk(0xff6b7d, .75);
-    for (let i = 0; i < N; i++) {
+    const iA = new T.InstancedMesh(ball, mk(0xffd24a), N), iB = new T.InstancedMesh(ball, mk(0x6a8dff), N), iR = new T.InstancedMesh(rod, mk(0xff6b7d, .75), N / 2);
+    const d = new T.Object3D();
+    for (let i = 0, k = 0; i < N; i++) {
       const a = i * .46, y = (i - N / 2) * .36, x = Math.cos(a) * R, z = Math.sin(a) * R;
-      const s1 = new T.Mesh(ball, mA), s2 = new T.Mesh(ball, mB);
-      s1.position.set(x, y, z); s2.position.set(-x, y, -z); hx.add(s1, s2);
-      if (i % 2 === 0) { const r = new T.Mesh(rod, mR); r.position.set(0, y, 0); r.scale.y = R * 2; r.rotation.set(0, -a, Math.PI / 2); hx.add(r); }
+      d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1);
+      d.position.set(x, y, z); d.updateMatrix(); iA.setMatrixAt(i, d.matrix);
+      d.position.set(-x, y, -z); d.updateMatrix(); iB.setMatrixAt(i, d.matrix);
+      if (i % 2 === 0) { d.position.set(0, y, 0); d.rotation.set(0, -a, Math.PI / 2); d.scale.set(1, R * 2, 1); d.updateMatrix(); iR.setMatrixAt(k++, d.matrix); }
     }
+    [iA, iB, iR].forEach(o => { o.frustumCulled = false; hx.add(o); });
     sc.add(hx);
 
     // particle field
-    const pg = new T.BufferGeometry(), pa = new Float32Array(2100).map((_, i) => (Math.random() - .5) * (i % 3 === 1 ? 60 : 36));
+    const pg = new T.BufferGeometry(), pa = new Float32Array((touch ? 350 : 700) * 3).map((_, i) => (Math.random() - .5) * (i % 3 === 1 ? 60 : 36));
     pg.setAttribute('position', new T.BufferAttribute(pa, 3));
     const pts = new T.Points(pg, new T.PointsMaterial({ size: .05, color: 0xb7c6ff, transparent: true, opacity: .7, depthWrite: false }));
     sc.add(pts);
@@ -97,17 +106,29 @@ const BIRTH = new Date('2002-10-15T18:05:10'); // ← EDIT: your real birth date
       o.position.set(x, y, -2 - i); o.userData = { y, r: .25 + i * .12 }; sc.add(o); return o;
     });
 
-    // pointer parallax + resize
-    let mx = 0, my = 0;
-    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; L1.position.set(mx * 18, -my * 12, 5); });
-    const mob = () => innerWidth < 860;
-    const rs = () => { rd.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); cv.style.opacity = mob() ? .5 : 1; };
-    addEventListener('resize', rs); rs();
+    // pointer parallax (mouse only) + size taken from the canvas' own CSS box,
+    // so phone toolbars / pinch-zoom never resize or stretch the scene
+    let mx = 0, my = 0, W = 0, H = 0;
+    if (!touch) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; L1.position.set(mx * 18, -my * 12, 5); });
+    const fit = () => {
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w || (w === W && h === H)) return;
+      W = w; H = h; rd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cv.style.opacity = w < 860 ? .5 : 1;
+    };
 
-    const ck = new T.Clock(); let cs = 0; // cs = smoothed scroll progress
-    const loop = () => {
+    const ck = new T.Clock(); let cs = 0, last = 0, n = 0, acc = 0, tier = 0;
+    const loop = now => {
       requestAnimationFrame(loop);
-      const t = calm ? 0 : ck.getElapsedTime(), M = mob(); cs += (sp - cs) * .06;
+      if (now - last < (touch ? 30 : 0)) return; // phones: steady ~30 fps = half the GPU / battery load
+      const dt = Math.min(now - last, 100); last = now;
+      if (++n > 20) { // after warm-up, measure 60 frames; if the device can't keep up, lower quality step by step
+        acc += dt;
+        if (n === 80) {
+          if (acc / 60 > (touch ? 42 : 28) && tier < 3) { tier++; pr = Math.max(.6, pr * .8); rd.setPixelRatio(pr); if (tier > 1) document.documentElement.classList.add('lite'); }
+          n = 20; acc = 0;
+        }
+      }
+      fit();
+      const t = calm ? 0 : ck.getElapsedTime(), M = W < 860; cs += (sp - cs) * (1 - Math.pow(.94, dt / 16.7));
       hx.position.set(M ? 0 : Math.cos(cs * Math.PI * 3) * 4, (cs - .5) * 10, 0);
       hx.rotation.set(0, t * .35 + cs * 8, Math.sin(cs * 6) * .25); hx.scale.setScalar(M ? .65 : 1);
       pts.position.y = cs * 6; pts.rotation.y = t * .02;
@@ -115,6 +136,6 @@ const BIRTH = new Date('2002-10-15T18:05:10'); // ← EDIT: your real birth date
       cam.position.x += (mx * 2 - cam.position.x) * .04; cam.position.y += (-my * 1.4 - cam.position.y) * .04; cam.lookAt(0, 0, 0);
       rd.render(sc, cam);
     };
-    loop();
+    requestAnimationFrame(loop);
   } catch (e) { console.warn('3D scene disabled:', e); }
 })();
