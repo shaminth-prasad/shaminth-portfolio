@@ -1,5 +1,5 @@
 /* Portfolio — 3D scene + interactions */
-const BIRTH = new Date('2002-10-15T18:05:10'); // ← EDIT: your real birth date & time (drives the Life Counter)
+const BIRTH = new Date("2002-10-15T18:05:00+05:30"); // ← EDIT: your real birth date & time (drives the Life Counter)
 
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
