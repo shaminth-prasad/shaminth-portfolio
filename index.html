@@ -1,1080 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Department of Food Safety and Nutrition - Nitte University Centre for Science Education and Research">
-<title>Department of Food Safety & Nutrition | Nitte</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-
-<style>
-:root {
-    --primary: #123f35;
-    --secondary: #1b7059;
-    --accent: #d9a441;
-    --light: #f5f8f6;
-    --dark: #202b27;
-    --muted: #68766f;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: var(--dark);
-    line-height: 1.7;
-    background: #fff;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.container {
-    width: min(1150px, 92%);
-    margin: auto;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(255,255,255,.96);
-    box-shadow: 0 3px 15px rgba(0,0,0,.08);
-}
-
-.navbar {
-    min-height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    color: var(--primary);
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.2;
-}
-
-.brand small {
-    display: block;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-top: 5px;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    list-style: none;
-}
-
-.nav-links a {
-    font-size: 13px;
-    font-weight: 650;
-    color: #33443c;
-}
-
-.nav-links a:hover {
-    color: var(--secondary);
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: 0;
-    font-size: 25px;
-    color: var(--primary);
-    cursor: pointer;
-}
-
-.hero {
-    min-height: 520px;
-    display: flex;
-    align-items: center;
-    color: white;
-    background:
-        linear-gradient(90deg, rgba(9,39,31,.94), rgba(13,65,49,.73)),
-        url("assets/department-banner.jpg") center/cover no-repeat,
-        var(--primary);
-}
-
-.hero-content {
-    max-width: 760px;
-    padding: 85px 0;
-}
-
-.hero-label {
-    display: inline-block;
-    color: #f1d18a;
-    text-transform: uppercase;
-    font-size: 12px;
-    letter-spacing: 2px;
-    font-weight: 700;
-    margin-bottom: 18px;
-}
-
-.hero h1 {
-    font-size: clamp(34px, 5vw, 58px);
-    line-height: 1.15;
-    margin-bottom: 22px;
-}
-
-.hero p {
-    max-width: 650px;
-    color: #e4eee8;
-    font-size: 17px;
-}
-
-.hero-button {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 12px 25px;
-    border-radius: 4px;
-    background: var(--accent);
-    color: #17271f;
-    font-weight: 700;
-}
-
-section {
-    padding: 80px 0;
-    scroll-margin-top: 75px;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 42px;
-}
-
-.section-heading span {
-    display: block;
-    color: var(--secondary);
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-.section-heading h2 {
-    color: var(--primary);
-    font-size: 32px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    margin-top: 10px;
-}
-
-.overview-content {
-    max-width: 950px;
-    margin: auto;
-    font-size: 16px;
-    color: #53635b;
-    text-align: justify;
-}
-
-.thrust-section {
-    background: var(--light);
-}
-
-.thrust-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.thrust-card {
-    background: white;
-    border-radius: 10px;
-    padding: 27px;
-    border: 1px solid #e5ece7;
-    transition: .25s;
-}
-
-.thrust-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,.08);
-}
-
-.thrust-card i {
-    font-size: 27px;
-    color: var(--secondary);
-    margin-bottom: 17px;
-}
-
-.thrust-card h3 {
-    font-size: 17px;
-    color: var(--primary);
-    line-height: 1.5;
-}
-
-.people-section {
-    background: white;
-}
-
-.faculty-grid,
-.scholar-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.faculty-card,
-.scholar-card {
-    background: white;
-    border: 1px solid #e6ece8;
-    border-radius: 10px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: .25s;
-    box-shadow: 0 5px 18px rgba(0,0,0,.035);
-}
-
-.faculty-card:hover,
-.scholar-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,.1);
-}
-
-.faculty-photo {
-    height: 245px;
-    background: #e8f0eb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.faculty-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.scholar-avatar {
-    width: 100%;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #174b3d, #3a9272);
-    color: white;
-    font-size: 45px;
-    font-weight: 700;
-}
-
-.faculty-info,
-.scholar-info {
-    padding: 20px;
-}
-
-.faculty-info h3,
-.scholar-info h3 {
-    color: var(--primary);
-    font-size: 17px;
-    margin-bottom: 5px;
-}
-
-.faculty-info p,
-.scholar-info p {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.scholar-info .designation {
-    display: inline-block;
-    background: #eaf4ee;
-    color: var(--secondary);
-    padding: 4px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    margin: 8px 0;
-}
-
-.scholar-info .topic {
-    color: #46564d;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-top: 9px;
-}
-
-.scholar-info .guide {
-    border-top: 1px solid #edf0ed;
-    padding-top: 10px;
-    margin-top: 12px;
-    font-size: 12px;
-}
-
-.scholar-info .email {
-    display: block;
-    color: var(--secondary);
-    font-size: 12px;
-    margin-top: 8px;
-    overflow-wrap: anywhere;
-}
-
-.view-profile {
-    display: inline-block;
-    margin-top: 12px;
-    color: var(--secondary);
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.external-link {
-    text-align: center;
-    margin-top: 35px;
-}
-
-.external-link a {
-    display: inline-block;
-    padding: 11px 22px;
-    border: 1px solid var(--secondary);
-    color: var(--secondary);
-    border-radius: 4px;
-    font-weight: 700;
-    font-size: 13px;
-}
-
-.external-link a:hover {
-    background: var(--secondary);
-    color: white;
-}
-
-.contact-section {
-    background: var(--light);
-}
-
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.contact-card {
-    padding: 27px;
-    background: white;
-    border-radius: 9px;
-    text-align: center;
-    border: 1px solid #e7ece8;
-}
-
-.contact-card i {
-    font-size: 25px;
-    color: var(--secondary);
-    margin-bottom: 13px;
-}
-
-.contact-card h3 {
-    color: var(--primary);
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.contact-card p,
-.contact-card a {
-    font-size: 14px;
-    color: var(--muted);
-    overflow-wrap: anywhere;
-}
-
-footer {
-    background: #102e26;
-    color: #d9e5dd;
-    padding: 30px 0;
-    text-align: center;
-    font-size: 13px;
-}
-
-footer p + p {
-    margin-top: 6px;
-    color: #aebfb4;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 2000;
-    background: rgba(0,0,0,.65);
-    padding: 20px;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-content {
-    background: white;
-    width: min(550px, 100%);
-    max-height: 85vh;
-    overflow-y: auto;
-    border-radius: 12px;
-    padding: 30px;
-    position: relative;
-}
-
-.modal-close {
-    position: absolute;
-    right: 18px;
-    top: 12px;
-    border: 0;
-    background: none;
-    font-size: 27px;
-    cursor: pointer;
-    color: #53635b;
-}
-
-.modal-content h2 {
-    color: var(--primary);
-    margin: 10px 0;
-}
-
-.modal-content h4 {
-    color: var(--secondary);
-    margin-top: 18px;
-    font-size: 13px;
-}
-
-.modal-content p {
-    color: #53635b;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-@media(max-width: 900px) {
-    .faculty-grid,
-    .scholar-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .thrust-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .nav-links {
-        gap: 12px;
-    }
-}
-
-@media(max-width: 700px) {
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 20px;
-        background: white;
-        box-shadow: 0 8px 15px rgba(0,0,0,.08);
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .hero {
-        min-height: 440px;
-    }
-
-    section {
-        padding: 60px 0;
-    }
-
-    .faculty-grid,
-    .scholar-grid,
-    .thrust-grid,
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading h2 {
-        font-size: 27px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shaminth Prasad P — Computational Biology and Structural Bioinformatics portfolio">
+  <meta name="theme-color" content="#050712">
+  <title>Shaminth Prasad P | Research Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="progress"></div>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 
-<header>
-    <div class="container navbar">
-        <a href="#home" class="brand">
-            NUCSER
-            <small>FOOD SAFETY & NUTRITION</small>
-        </a>
+  <header class="site-header glass">
+    <a class="brand" href="#home">SP<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#album">Photo album</a>
+      <a href="#skills">Toolkit</a><a href="#enquiry">Enquiries</a>
+    </nav>
+    <a class="header-cta" href="#enquiry">Let's connect <span>↗</span></a>
+  </header>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#faculty">Faculty</a></li>
-            <li><a href="#scholars">PhD Scholars</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </div>
-</header>
-
-<!-- HERO SECTION -->
-<section class="hero" id="home">
-    <div class="container">
-        <div class="hero-content">
-            <span class="hero-label">Nitte University Centre for Science Education & Research</span>
-            <h1>Department of Food Safety & Nutrition</h1>
-            <p>
-                Advancing food safety, nutrition research and scientific innovation
-                through fundamental and applied research, education and outreach.
-            </p>
-            <a href="#overview" class="hero-button">Explore Department</a>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="status-pill glass"><span class="status-dot"></span> Researcher · Computational Biology</div>
+        <p class="eyebrow">WELCOME TO MY DIGITAL SPACE</p>
+        <h1>Understanding life<br>through <span>computation.</span></h1>
+        <p class="hero-intro">I'm <strong>Shaminth Prasad P</strong>, a research scholar exploring computational biology, structural bioinformatics, genomics and molecular interactions.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#research">Explore my research <span>↗</span></a>
+          <a class="button secondary" href="#about">More about me</a>
+          <a class="button secondary" href="cv.pdf" download>Download CV ↓</a>
         </div>
-    </div>
-</section>
-
-<!-- OVERVIEW -->
-<section id="overview">
-    <div class="container">
-        <div class="section-heading">
-            <span>About the Department</span>
-            <h2>Department Overview</h2>
+        <div class="social-row">
+          <a href="https://github.com/shaminth-prasad" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://linkedin.com/in/shaminth-prasad-p-634b372a3" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="mailto:shaminthprasad@gmail.com">Email ↗</a>
         </div>
-
-        <div class="overview-content">
-            Microbial contamination of food can result in major illnesses and some
-            occasions even deaths. Thus, knowledge about foodborne pathogens is
-            extremely important for creating awareness among the public regarding
-            the potential health hazards associated with foodborne pathogens.
-
-            <br><br>
-
-            The department focuses on research related to fundamental and applied
-            aspects of pathogen biology, understanding their mode of action, and
-            the molecular mechanisms involved, and developing rapid and sensitive
-            molecular detection techniques for major foodborne infectious agents.
-
-            <br><br>
-
-            The department encourages the concept of transfer of technology,
-            enabling the scientists to develop techniques and tools with potential
-            commercial applications. The department is also involved in educating
-            and training undergraduate and graduate students in various molecular,
-            immunologic, epidemiologic, and biologic aspects of foodborne microbial
-            pathogenesis, as well as monitoring, control, and prevention of such
-            diseases.
-
-            <br><br>
-
-            The department is also committed to training health professionals
-            through various outreach programs.
+        <div class="age-counter glass">
+          <p class="eyebrow">LIFE COUNTER · LIVE</p>
+          <h3>Cheers to surviving ✨</h3>
+          <div id="ageDisplay">Calculating...</div>
+          <small>Livin at the moment😎.</small>
         </div>
-    </div>
-</section>
-
-<!-- RESEARCH AREAS -->
-<section class="thrust-section" id="research">
-    <div class="container">
-        <div class="section-heading">
-            <span>Research and Innovation</span>
-            <h2>Research Thrust Areas</h2>
-            <p>Our major research areas and scientific interests</p>
+      </div>
+      <div class="profile-wrap">
+        <div class="profile-halo"></div>
+        <div class="profile-card glass">
+          <img class="profile-photo" src="images/profile.jpeg" alt="Portrait of Shaminth Prasad" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="photo-placeholder"><span>SP</span><small>Add your profile photo</small></div>
+          <div class="profile-caption"><div><strong>Shaminth Prasad P</strong><small>Research scholar</small></div><span class="profile-mark">✳</span></div>
         </div>
-
-        <div class="thrust-grid">
-
-            <div class="thrust-card">
-                <i class="fas fa-leaf"></i>
-                <h3>Nutraceuticals and Bioactive Compounds from Natural Sources</h3>
-            </div>
-
-            <div class="thrust-card">
-                <i class="fas fa-recycle"></i>
-                <h3>Development of Value-added Products from Food Waste</h3>
-            </div>
-
-            <div class="thrust-card">
-                <i class="fas fa-utensils"></i>
-                <h3>New Food Product Development</h3>
-            </div>
-
-            <div class="thrust-card">
-                <i class="fas fa-flask"></i>
-                <h3>Toxicity Studies of Food Adulterants and Additives</h3>
-            </div>
-
-            <div class="thrust-card">
-                <i class="fas fa-microscope"></i>
-                <h3>Novel Molecular Methods of Detection of Food-Borne Pathogens</h3>
-            </div>
-
-            <div class="thrust-card">
-                <i class="fas fa-dna"></i>
-                <h3>Bioavailability Studies of Micronutrients in Animal Models</h3>
-            </div>
-
-            <div class="thrust-card">
-                <i class="fas fa-bacteria"></i>
-                <h3>Gut Microbiota Modulation by Pre and Probiotics and its Therapeutic Potential</h3>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- TEACHING FACULTY -->
-<section class="people-section" id="faculty">
-    <div class="container">
-        <div class="section-heading">
-            <span>Our Team</span>
-            <h2>Teaching Faculty</h2>
-            <p>Meet the faculty members of the department</p>
-        </div>
-
-        <div class="faculty-grid">
-
-            <article class="faculty-card"
-                data-name="Dr. MAMATHA BS"
-                data-role="Associate Professor G-I"
-                data-email=""
-                data-topic=""
-                data-guide="">
-                <div class="faculty-photo">
-                    <img src="https://nitte.edu.in/admin/photo/14/faculty/189/3006.jpg"
-                         alt="Dr. Mamatha BS">
-                </div>
-                <div class="faculty-info">
-                    <h3>Dr. MAMATHA BS</h3>
-                    <p>Associate Professor G-I</p>
-                    <span class="view-profile">View Profile <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <article class="faculty-card"
-                data-name="Dr. AKHILA D.S"
-                data-role="Assistant Professor G-II"
-                data-email=""
-                data-topic=""
-                data-guide="">
-                <div class="faculty-photo">
-                    <img src="https://nitte.edu.in/admin/photo/14/faculty/189/3010.jpg"
-                         alt="Dr. Akhila D.S">
-                </div>
-                <div class="faculty-info">
-                    <h3>Dr. AKHILA D.S</h3>
-                    <p>Assistant Professor G-II</p>
-                    <span class="view-profile">View Profile <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <article class="faculty-card"
-                data-name="Mrs. RAJESHWARI B VITTAL"
-                data-role="Assistant Professor G-I"
-                data-email=""
-                data-topic=""
-                data-guide="">
-                <div class="faculty-photo">
-                    <img src="https://nitte.edu.in/admin/photo/14/faculty/189/3012.jpg"
-                         alt="Mrs. Rajeshwari B Vittal">
-                </div>
-                <div class="faculty-info">
-                    <h3>Mrs. RAJESHWARI B VITTAL</h3>
-                    <p>Assistant Professor G-I</p>
-                    <span class="view-profile">View Profile <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <article class="faculty-card"
-                data-name="Dr. AKSHATHA KOTIAN"
-                data-role="Assistant Professor G-I"
-                data-email=""
-                data-topic=""
-                data-guide="">
-                <div class="faculty-photo">
-                    <img src="https://nitte.edu.in/admin/photo/14/faculty/189/3164.jpg"
-                         alt="Dr. Akshatha Kotian">
-                </div>
-                <div class="faculty-info">
-                    <h3>Dr. AKSHATHA KOTIAN</h3>
-                    <p>Assistant Professor G-I</p>
-                    <span class="view-profile">View Profile <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-        </div>
-
-        <div class="external-link">
-            <a href="https://nitte.edu.in/nucser/people-nucser.php" target="_blank" rel="noopener">
-                View Faculty Directory <i class="fas fa-external-link-alt"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- PHD SCHOLARS -->
-<section class="thrust-section" id="scholars">
-    <div class="container">
-        <div class="section-heading">
-            <span>Research Community</span>
-            <h2>PhD Scholars</h2>
-            <p>Research scholars and their areas of investigation</p>
-        </div>
-
-        <div class="scholar-grid">
-
-            <!-- 1 -->
-            <article class="scholar-card"
-                data-name="Kavitha G M"
-                data-role="Nitte (DU) PhD fellow"
-                data-email="kavitha.21phdbs108@student.nitte.edu.in"
-                data-topic="Development of monoclonal antibodies for conserved neutralizing epitopes of the glycoprotein of rabies virus for therapeutic purposes"
-                data-guide="Dr. Akhila D.S">
-
-                <div class="scholar-avatar">KG</div>
-                <div class="scholar-info">
-                    <h3>Kavitha G M</h3>
-                    <span class="designation">Nitte (DU) PhD fellow</span>
-                    <p class="topic">Development of monoclonal antibodies for conserved neutralizing epitopes of the glycoprotein of rabies virus for therapeutic purposes</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Akhila D.S</p>
-                    <a class="email" href="mailto:kavitha.21phdbs108@student.nitte.edu.in">kavitha.21phdbs108@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 2 -->
-            <article class="scholar-card"
-                data-name="Abhirami S."
-                data-role="Nitte (DU) PhD fellow"
-                data-email="abhiramis148@gmail.com"
-                data-topic="Antimicrobial and antioxidative activity of bioactive compounds from marine algae"
-                data-guide="Dr. Akhila D.S">
-
-                <div class="scholar-avatar">AS</div>
-                <div class="scholar-info">
-                    <h3>Abhirami S.</h3>
-                    <span class="designation">Nitte (DU) PhD fellow</span>
-                    <p class="topic">Antimicrobial and antioxidative activity of bioactive compounds from marine algae</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Akhila D.S</p>
-                    <a class="email" href="mailto:abhiramis148@gmail.com">abhiramis148@gmail.com</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 3 -->
-            <article class="scholar-card"
-                data-name="Vanessa Fernandes"
-                data-role="UGC-SJSGC"
-                data-email="n19phdbs209@nitte.edu.in"
-                data-topic="Microencapsulated fucoxanthin as a nutraceutical for obesity"
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">VF</div>
-                <div class="scholar-info">
-                    <h3>Vanessa Fernandes</h3>
-                    <span class="designation">UGC-SJSGC</span>
-                    <p class="topic">Microencapsulated fucoxanthin as a nutraceutical for obesity</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:n19phdbs209@nitte.edu.in">n19phdbs209@nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 4 -->
-            <article class="scholar-card"
-                data-name="Saisree Iyer"
-                data-role="UGC-SJSGC"
-                data-email="saisree.20phdbs107@student.nitte.edu.in"
-                data-topic="Neuroprotective effect of lutein nano-formulation on Parkinson’s disease induced mice model"
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">SI</div>
-                <div class="scholar-info">
-                    <h3>Saisree Iyer</h3>
-                    <span class="designation">UGC-SJSGC</span>
-                    <p class="topic">Neuroprotective effect of lutein nano-formulation on Parkinson’s disease induced mice model</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:saisree.20phdbs107@student.nitte.edu.in">saisree.20phdbs107@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 5 -->
-            <article class="scholar-card"
-                data-name="Rajeshwari Gubbala"
-                data-role="ICMR"
-                data-email="rajeswari.22phdbs205@student.nitte.edu.in"
-                data-topic="DPP IV enzyme inhibitory peptides from fish protein hydrolysates: Isolation and profiling"
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">RG</div>
-                <div class="scholar-info">
-                    <h3>Rajeshwari Gubbala</h3>
-                    <span class="designation">ICMR</span>
-                    <p class="topic">DPP IV enzyme inhibitory peptides from fish protein hydrolysates: Isolation and profiling</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:rajeswari.22phdbs205@student.nitte.edu.in">rajeswari.22phdbs205@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 6 -->
-            <article class="scholar-card"
-                data-name="Rahul Ramesh Patil"
-                data-role="Nitte (DU) PhD fellow"
-                data-email="rahul.24pbos107@student.nitte.edu.in"
-                data-topic="Lutein accumulation through dietary lipids: Modulating dopaminergic response in Parkinson’s Disease"
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">RP</div>
-                <div class="scholar-info">
-                    <h3>Rahul Ramesh Patil</h3>
-                    <span class="designation">Nitte (DU) PhD fellow</span>
-                    <p class="topic">Lutein accumulation through dietary lipids: Modulating dopaminergic response in Parkinson’s Disease</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:rahul.24pbos107@student.nitte.edu.in">rahul.24pbos107@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 7 -->
-            <article class="scholar-card"
-                data-name="Vishnupriya T"
-                data-role="Nitte (DU) PhD fellow"
-                data-email="vishnupriya.24pbos110@student.nitte.edu.in"
-                data-topic="Effect of processing methods on micro-algae protein hydrolysates: digestibility and endurance in mice"
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">VT</div>
-                <div class="scholar-info">
-                    <h3>Vishnupriya T</h3>
-                    <span class="designation">Nitte (DU) PhD fellow</span>
-                    <p class="topic">Effect of processing methods on micro-algae protein hydrolysates: digestibility and endurance in mice</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:vishnupriya.24pbos110@student.nitte.edu.in">vishnupriya.24pbos110@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 8 -->
-            <article class="scholar-card"
-                data-name="Deanna Aloma Sequeira"
-                data-role="Nitte (DU) PhD fellow"
-                data-email="deanna.25pbos105@student.nitte.edu.in"
-                data-topic="Community Driven Strategies for Prevention of Anemia: Enhancing Health Outcomes through Participatory Engagement and Nutritional Interventions among Midlife Women"
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">DS</div>
-                <div class="scholar-info">
-                    <h3>Deanna Aloma Sequeira</h3>
-                    <span class="designation">Nitte (DU) PhD fellow</span>
-                    <p class="topic">Community Driven Strategies for Prevention of Anemia: Enhancing Health Outcomes through Participatory Engagement and Nutritional Interventions among Midlife Women</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:deanna.25pbos105@student.nitte.edu.in">deanna.25pbos105@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-            <!-- 9 -->
-            <article class="scholar-card"
-                data-name="Samrudhi Shetty"
-                data-role="Nitte (DU) PhD fellow"
-                data-email="samrudhi.25pacy115@student.nitte.edu.in"
-                data-topic="Pigments from unexplored biomass as natural colourants for food application."
-                data-guide="Dr. Mamatha BS">
-
-                <div class="scholar-avatar">SS</div>
-                <div class="scholar-info">
-                    <h3>Samrudhi Shetty</h3>
-                    <span class="designation">Nitte (DU) PhD fellow</span>
-                    <p class="topic">Pigments from unexplored biomass as natural colourants for food application.</p>
-                    <p class="guide"><strong>Guide:</strong> Dr. Mamatha BS</p>
-                    <a class="email" href="mailto:samrudhi.25pacy115@student.nitte.edu.in">samrudhi.25pacy115@student.nitte.edu.in</a>
-                    <span class="view-profile">View Details <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </article>
-
-        </div>
-
-        <div class="external-link">
-            <a href="https://nitte.edu.in/nucser/research-students.php" target="_blank" rel="noopener">
-                View Research Students Directory <i class="fas fa-external-link-alt"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-    <div class="container">
-        <div class="section-heading">
-            <span>Get in Touch</span>
-            <h2>Contact Us</h2>
-            <p>Nitte University Centre for Science Education & Research</p>
-        </div>
-
-        <div class="contact-grid">
-
-            <div class="contact-card">
-                <i class="fas fa-map-marker-alt"></i>
-                <h3>Address</h3>
-                <p>
-                    Nitte University Centre for Science Education & Research,
-                    P.O. Deralakatte, Mangalore - 575018,
-                    Karnataka, India
-                </p>
-            </div>
-
-            <div class="contact-card">
-                <i class="fas fa-phone-alt"></i>
-                <h3>Phone</h3>
-                <a href="tel:+918242204292">+91-824-2204292</a>
-            </div>
-
-            <div class="contact-card">
-                <i class="fas fa-envelope"></i>
-                <h3>Email</h3>
-                <a href="mailto:nucser@nitte.edu.in">nucser@nitte.edu.in</a>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<!-- PROFILE MODAL -->
-<div class="modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
-    <div class="modal-content">
-        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-
-        <span id="modalRole" class="designation"></span>
-        <h2 id="modalName"></h2>
-
-        <div id="modalEmailWrap">
-            <h4>Email</h4>
-            <p id="modalEmail"></p>
-        </div>
-
-        <div id="modalTopicWrap">
-            <h4>Research Topic</h4>
-            <p id="modalTopic"></p>
-        </div>
-
-        <div id="modalGuideWrap">
-            <h4>Research Guide</h4>
-            <p id="modalGuide"></p>
-        </div>
-    </div>
-</div>
-
-<footer>
-    <div class="container">
-        <p>© 2022 Nitte, Mangalore</p>
-        <p>Department of Food Safety & Nutrition | Nitte University Centre for Science Education & Research</p>
-    </div>
-</footer>
-
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function () {
-    navLinks.classList.toggle("open");
-
-    const icon = menuToggle.querySelector("i");
-    icon.classList.toggle("fa-bars");
-    icon.classList.toggle("fa-times");
-});
-
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("open");
-
-        const icon = menuToggle.querySelector("i");
-        icon.classList.remove("fa-times");
-        icon.classList.add("fa-bars");
-    });
-});
-
-const modal = document.getElementById("profileModal");
-const modalName = document.getElementById("modalName");
-const modalRole = document.getElementById("modalRole");
-const modalEmail = document.getElementById("modalEmail");
-const modalTopic = document.getElementById("modalTopic");
-const modalGuide = document.getElementById("modalGuide");
-
-const modalEmailWrap = document.getElementById("modalEmailWrap");
-const modalTopicWrap = document.getElementById("modalTopicWrap");
-const modalGuideWrap = document.getElementById("modalGuideWrap");
-
-function openProfile(card) {
-    const data = card.dataset;
-
-    modalName.textContent = data.name || "";
-    modalRole.textContent = data.role || "";
-
-    modalEmail.textContent = data.email || "";
-    modalTopic.textContent = data.topic || "";
-    modalGuide.textContent = data.guide || "";
-
-    modalEmailWrap.style.display = data.email ? "block" : "none";
-    modalTopicWrap.style.display = data.topic ? "block" : "none";
-    modalGuideWrap.style.display = data.guide ? "block" : "none";
-
-    modal.classList.add("active");
-    document.body.style.overflow = "hidden";
-
-    document.getElementById("modalClose").focus();
-}
-
-function closeProfile() {
-    modal.classList.remove("active");
-    document.body.style.overflow = "";
-}
-
-document.querySelectorAll(".faculty-card, .scholar-card").forEach(function(card) {
-    card.addEventListener("click", function(event) {
-        if (event.target.closest("a")) return;
-        openProfile(card);
-    });
-});
-
-document.getElementById("modalClose").addEventListener("click", closeProfile);
-
-modal.addEventListener("click", function(event) {
-    if (event.target === modal) {
-        closeProfile();
-    }
-});
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape" && modal.classList.contains("active")) {
-        closeProfile();
-    }
-});
-</script>
-
+        <div class="floating-note glass"><span>⌬</span><div><strong>Research interests</strong><small>Structure · Genomics · AI</small></div></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="about">
+      <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>A little about <span>me.</span></h2></div>
+      <div class="about-grid">
+        <article class="glass about-main">
+          <p class="lead">Curiosity drives my journey at the intersection of biology and computation.</p>
+          <p>I am a postgraduate in Computational Biology and Bioinformatics, currently pursuing doctoral research. My interests include understanding how genetic variation influences protein structure, molecular interactions and biological function.</p>
+          <p>My current research explores the structural and functional effects of amino acid substitutions in fungal CYP51 and their interactions with azole antifungal agents.</p>
+        </article>
+        <aside class="glass about-side">
+          <p class="eyebrow">RESEARCH FOCUS</p>
+          <div class="focus-item"><span>01</span> Structural bioinformatics</div>
+          <div class="focus-item"><span>02</span> Molecular dynamics</div>
+          <div class="focus-item"><span>03</span> Genomics &amp; variant analysis</div>
+          <div class="focus-item"><span>04</span> Protein–ligand interactions</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="research">
+      <div class="section-heading"><p class="eyebrow">02 / RESEARCH</p><h2>Research &amp; <span>publications.</span></h2><p class="section-subtitle">Selected research work, publications and scientific contributions.</p></div>
+      <div class="research-grid">
+        <article class="glass research-card">
+          <div class="card-topline"><span class="mini-icon">⌬</span><span class="tag">Research area</span></div>
+          <h3>Structural insights into drug resistance in Candida protein</h3>
+          <p>Exploring how amino acid variations relate to protein structural dynamics and drug interaction using computational modeling.</p>
+          <div class="chip-row"><span>Structural bioinformatics</span><span>Molecular docking</span><span>Molecular dynamics</span></div>
+          <a class="text-link" href="#" target="_blank" rel="noreferrer">Will update soon.. <span>↗</span></a>
+        </article>
+        <article class="glass research-card">
+          <div class="card-topline"><span class="mini-icon">◈</span><span class="tag">Publication / project</span></div>
+          <h3>Structural and molecular basis of O-GlcNAcylation-phosphorylation crosstalk in protein Kinase-B (Akt2)</h3>
+          <p>Computer simulations show how two competing chemical tags - Phosphorylation and O-GlcNAcylation will reshape the metabolic protein Akt2 in opposite ways. Understanding this molecular tug-of-war helps explain how Akt2 activity is controlled and how its breakdown contributes to diseases like type 2 diabetes.</p>
+          <div class="chip-row"><span>Computational analysis</span><span>Protein science</span></div>
+          <a class="text-link" href="https://doi.org/10.1080/07391102.2026.2708778" target="_blank" rel="noreferrer">Read this paper <span>↗</span></a>
+        </article>
+        <article class="glass research-card add-card">
+          <div class="card-topline"><span class="mini-icon">＋</span><span class="tag">👁️</span></div>
+          <h3>New work will be updated here</h3>
+          <p>This is just a beginning.</p>
+          <a class="text-link" href="mailto:shaminthprasad@gmail.com">Research enquiries <span>↗</span></a>
+        </article>
+      </div>
+      <p class="helper-note">My ORCID: <a href="https://orcid.org/0009-0000-6045-1282" target="_blank" rel="noreferrer">orcid.org/0009-0000-6045-1282 ↗</a></p>
+    </section>
+
+    <section class="section-wrap section-block" id="album">
+      <div class="section-heading"><p class="eyebrow">03 / PHOTO ALBUM</p><h2>Moments &amp; <span>milestones.</span></h2><p class="section-subtitle">A visual collection of academic milestones, achievements and memories.</p></div>
+      <div class="album-grid">
+        <figure class="glass album-item album-large"><img src="images/1795155838681.jpg" alt="Graduation day" onerror="this.src='https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&amp;fit=crop&amp;w=1000&amp;q=200'"><figcaption><strong>Graduation day</strong><span>Academic milestone</span></figcaption></figure>
+        <figure class="glass album-item"><img src="images/achievement.jpg" alt="Achievement or certificate" onerror="this.classList.add('broken')"><figcaption><strong>Achievements</strong><span>A proud moment</span></figcaption></figure>
+        <figure class="glass album-item"><img src="images/conference.jpg" alt="Conference or academic event" onerror="this.classList.add('broken')"><figcaption><strong>Conferences &amp; events</strong><span>Learning and sharing</span></figcaption></figure>
+        <figure class="glass album-item"><img src="images/lab-life.jpg" alt="Research and lab life" onerror="this.classList.add('broken')"><figcaption><strong>Research life</strong><span>Behind the science</span></figcaption></figure>
+      </div>
+      <p class="helper-note">I don't think that someone really wants to know more about me.</p>
+    </section>
+
+    <section class="section-wrap section-block" id="skills">
+      <div class="section-heading"><p class="eyebrow">04 / TOOLKIT</p><h2>Tools of the <span>trade.</span></h2></div>
+      <div class="glass toolkit">
+        <div><small>STRUCTURE &amp; VISUALIZATION</small><p>PyMOL <i>·</i> ChimeraX <i>·</i> VMD <i>·</i> AlphaFold</p></div>
+        <div><small>SIMULATION &amp; DOCKING</small><p>GROMACS <i>·</i> AutoDock Vina <i>·</i> GNINA</p></div>
+        <div><small>DATA &amp; COMPUTING</small><p>Python <i>·</i> R <i>·</i> Linux <i>·</i> Molecular modelling</p></div>
+        <div><small>OTHER SKILLS</small><p>Art <i>·</i> Video editing <i>·</i> Adaptability, Creativity and Quick learner</p></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block enquiry-section" id="enquiry">
+      <div class="enquiry-copy">
+        <p class="eyebrow">05 / WORK WITH ME</p>
+        <h2>Have a project<br>in <span>mind?</span></h2>
+        <p>Use the enquiry form to get in touch about creative services, research collaboration or other opportunities.</p>
+        <div class="contact-detail"><span>✉</span><a href="mailto:shaminthprasad@gmail.com">shaminthprasad@gmail.com</a></div>
+      </div>
+      <form class="glass enquiry-form" id="enquiryForm" action="https://formspree.io/f/xqpbzrjy" method="POST">
+        <label for="visitorName">Your name</label>
+        <input id="visitorName" name="name" type="text" placeholder="Enter your name" required>
+        <label for="visitorEmail">Email address</label>
+        <input id="visitorEmail" name="email" type="email" placeholder="Enter email">
+        <label for="service">What would you like to enquire about?</label>
+        <select id="service" name="service" required>
+          <option value="" disabled selected>Select a service</option>
+          <option>Video editing</option>
+          <option>Research collaboration</option>
+          <option>Travel with me</option>
+          <option>Portrait Sketch</option>
+          <option>Send anonymous message to me</option>
+          <option>Other enquiry</option>
+        </select>
+        <label for="message">Tell me a little about it</label>
+        <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+        <button class="button primary submit-button" type="submit">Prepare enquiry <span>↗</span></button>
+        <p class="form-note">Give me whatever kind of message; I would love to hear that👻.</p>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home">SP<span>.</span></a>
+    <span>© <span id="year"></span> Shaminth Prasad P</span>
+    <span>Built with curiosity &amp; code.</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <!-- Background music: put your mp3 path in data-src (e.g. "music.mp3") to enable the prompt -->
+  <audio id="bgm" loop preload="none" data-src=""></audio>
+  <div id="musicPrompt">Tap to enable background music ♪</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
