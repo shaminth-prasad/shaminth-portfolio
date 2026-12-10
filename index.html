@@ -166,10 +166,14 @@
   </footer>
 
   <!-- Background music: put your mp3 path in data-src (e.g. "music.mp3") to enable the prompt -->
-  <audio id="bgm" loop preload="none" data-src=""></audio>
-  <div id="musicPrompt">Tap to enable background music ♪</div>
+  <audio id="backgroundMusic" loop preload="auto">
+    <source src="music/background.mp3" type="audio/mpeg">
+</audio>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="script.js"></script>
+<div id="musicPrompt">
+    Tap to enable background music ♪
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
