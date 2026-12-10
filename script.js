@@ -173,3 +173,20 @@ window.addEventListener("scroll", handleScroll, {
 });
 
 musicPrompt.addEventListener("click", startBackgroundMusic);
+
+
+// STOP MUSIC WHEN VISITOR LEAVES THE WEBSITE
+
+document.addEventListener("visibilitychange", function () {
+
+    if (document.hidden) {
+        music.pause();
+    }
+
+});
+
+// Also stop music when the page is being closed or navigated away
+
+window.addEventListener("pagehide", function () {
+    music.pause();
+});
