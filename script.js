@@ -139,3 +139,37 @@ const BIRTH = new Date("2002-10-15T18:05:00+05:30"); // ← EDIT: your real birt
     requestAnimationFrame(loop);
   } catch (e) { console.warn('3D scene disabled:', e); }
 })();
+
+const music = document.getElementById("backgroundMusic");
+const musicPrompt = document.getElementById("musicPrompt");
+
+let musicStarted = false;
+
+async function startBackgroundMusic() {
+    if (musicStarted) return;
+
+    try {
+        await music.play();
+
+        musicStarted = true;
+        musicPrompt.style.display = "none";
+
+        window.removeEventListener("scroll", handleScroll);
+
+    } catch (error) {
+        musicPrompt.style.display = "block";
+        console.log("Music playback blocked:", error);
+    }
+}
+
+function handleScroll() {
+    if (window.scrollY > 10) {
+        startBackgroundMusic();
+    }
+}
+
+window.addEventListener("scroll", handleScroll, {
+    passive: true
+});
+
+musicPrompt.addEventListener("click", startBackgroundMusic);
